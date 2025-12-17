@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --black-color: #000000;
+  --white-color: #ffffff;
+  --accent-color: #00e4f0;
+  --orange-color: #ff4c00;
+
+  --header-height: 6vw;
+  --border-radius: 8px;
+  --gap-basis: 0.83vw;
+}
+
+html {
+  font-size: 6px;
+}
+
+body {
+  background: var(--black-color);
+  color: var(--white-color);
+  font-family: var(--font-grato), Arial, Helvetica, sans-serif;
+}
+
+.text-12 {
+  font-size: 0.83vw;
+  line-height: 0.9vw;
+  letter-spacing: 0.09rem;
+}
+
+.text-14 {
+  font-size: 0.975vw;
+  line-height: 140%;
+  letter-spacing: 0.07rem;
+}
+
+.text-18 {
+  font-size: 1.25vw;
+  line-height: 1.54vw;
+  letter-spacing: 0.01rem;
+}
+
+.text-20 {
+  font-size: 1.39vw;
+  letter-spacing: 0.04rem;
+}
+
+.text-24 {
+  font-size: 1.6vw;
+  line-height: 2vw;
+}
+
+.text-26 {
+  font-size: 1.8vw;
+  line-height: 2.22vw;
+  letter-spacing: 0.06rem;
+}
+
+.text-32 {
+  font-size: 2.22vw;
+  line-height: 2.7vw;
+  letter-spacing: 0.05rem;
+}
+
+.text-45 {
+  font-size: 3.125vw;
+  line-height: 3.68vw;
+}
+
+.triple-gradient {
+  background: linear-gradient(
+    45deg,
+    var(--orange-color) 0%,
+    #b48ccf 50%,
+    var(--accent-color) 100%
+  );
+}
+
+.orange-card {
+  padding: 1.2vw 1.5vw;
+  border: 1px solid var(--orange-color);
+  border-radius: var(--border-radius);
+  background: linear-gradient(
+    45deg,
+    var(--black-color) 40%,
+    var(--orange-color) 100%
+  );
+}
+
+.accent-card {
+  padding: 1.2vw;
+  border: 1px solid var(--accent-color);
+  border-radius: var(--border-radius);
+  background: linear-gradient(
+    45deg,
+    var(--black-color) 40%,
+    var(--accent-color) 100%
+  );
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-250%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 60s linear infinite;
+}
