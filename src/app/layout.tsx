@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Header from "../components/header/Header";
 import "./globals.css";
+import Footer from "../components/footer/Footer";
 
 const gratoGrotesk = localFont({
   src: [
@@ -41,9 +42,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${gratoGrotesk.variable} antialiased px-[2.5vw]`}>
+      <body className={`${gratoGrotesk.variable} antialiased px-[2.5vw] max-md:px-[5.33vw] relative`}>
         <Header />
-        <main className='pt-(--header-height)'>{children}</main>
+        <main className="pt-[7vw] max-md:pt-[28vw]">{children}</main>
+        <Footer />
       </body>
     </html>
   );

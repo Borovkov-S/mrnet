@@ -1,14 +1,16 @@
-import { ClientsSection } from "./(clients-section)/clients-section";
-import { TestimonialsSection } from "./(testimonials-section)/testimonials-section";
-import { MainSection } from "./(main-section)/main-section";
-import { PossibilitiesSection } from "./(possibilities-section)/possibilities-section";
-import { SloganSection } from "./(slogan-section)/slogan-section";
-import { SolutionSection } from "./(solution-section)/solution-section";
-import { TechnologySection } from "./(technology-section)/technology-section";
+import { ClientsSection } from "./clients-section/clients-section";
+import { TestimonialsSection } from "./testimonials-section/testimonials-section";
+import { MainSection } from "./main-section/main-section";
+import { PossibilitiesSection } from "./possibilities-section/possibilities-section";
+import { SloganSection } from "./slogan-section/slogan-section";
+import { SolutionSection } from "./solution-section/solution-section";
+import { TechnologySection } from "./technology-section/technology-section";
+import { RussianMapSection } from "./russian-map-section/russian-map-section";
+import { FormSection } from "./form-section/form-section";
 
 export default function Home() {
   return (
-    <div className="mt-7">
+    <div>
       <MainSection />
       <ClientsSection />
       <TechnologySection />
@@ -16,6 +18,8 @@ export default function Home() {
       <PossibilitiesSection />
       <SolutionSection />
       <TestimonialsSection />
+      <RussianMapSection />
+      <FormSection />
     </div>
   );
 }

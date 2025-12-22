@@ -6,6 +6,8 @@
   --accent-color: #00e4f0;
   --orange-color: #ff4c00;
 
+  --swiper-theme-color: var(--accent-color) !important;
+
   --header-height: 6vw;
   --border-radius: 8px;
   --gap-basis: 0.83vw;
@@ -13,6 +15,8 @@
 
 html {
   font-size: 6px;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -68,9 +72,18 @@ body {
 
 .triple-gradient {
   background: linear-gradient(
-    45deg,
-    var(--orange-color) 0%,
+    50deg,
+    var(--orange-color) 20%,
     #b48ccf 50%,
+    var(--accent-color) 100%
+  );
+}
+
+.triple-gradient--reverse {
+  background: linear-gradient(
+    225deg,
+    var(--orange-color) 20%,
+    #b48ccf 70%,
     var(--accent-color) 100%
   );
 }
@@ -108,4 +121,84 @@ body {
 
 .animate-marquee {
   animation: marquee 60s linear infinite;
+}
+
+@keyframes lights {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+}
+
+.animate-lights {
+  animation: lights 7s ease-in-out infinite;
+}
+
+.swiper-pagination {
+  bottom: 4vw !important;
+  z-index: 100 !important;
+}
+
+.swiper-pagination-bullet {
+  border: 1px solid var(--swiper-theme-color);
+  width: 12px !important;
+  height: 12px !important;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  top: auto !important;
+  bottom: 2.5vw !important;
+  width: 3.61vw !important;
+  height: 3.61vw !important;
+  border: 1px solid var(--swiper-theme-color) !important;
+  border-radius: 50%;
+  padding: 1vw !important;
+  z-index: 200 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .swiper-button-prev:hover,
+  .swiper-button-next:hover {
+    box-shadow: 0 0 5px 3px var(--accent-color),
+      inset 0 0 5px 3px var(--accent-color);
+  }
+}
+
+.swiper-button-prev:active,
+.swiper-button-next:active {
+  box-shadow: 0 0 5px 3px var(--accent-color),
+    inset 0 0 5px 3px var(--accent-color);
+  opacity: 0.9;
+}
+
+.swiper-button-prev {
+  left: 2.5vw !important;
+}
+
+.swiper-button-next {
+  right: 3vw !important;
+}
+
+@media (max-width: 767px) {
+  .swiper-pagination {
+    bottom: 5vw !important;
+  }
+
+  .swiper-pagination-bullet {
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+  .swiper-button-prev,
+  .swiper-button-next {
+    width: 12.8vw !important;
+    height: 12.8vw !important;
+    padding: 2.93vw !important;
+  }
 }

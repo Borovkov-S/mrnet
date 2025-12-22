@@ -1,8 +1,12 @@
 "use client";
 
 import { SectionTitle } from "@/src/components/section-title/SectionTitle";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
 import Image from "next/image";
-import { useState } from "react";
+import { Navigation, Pagination } from "swiper/modules";
 
 const testimonials = [
   {
@@ -31,46 +35,61 @@ const testimonials = [
 ];
 
 export function TestimonialsSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const next = () => {
-    setCurrentIndex((prev) =>
-      prev === testimonials.length - 1 ? 0 : prev + 1
-    );
-  };
-
-  const prev = () => {
-    setCurrentIndex((prev) =>
-      prev === 0 ? testimonials.length - 1 : prev - 1
-    );
-  };
-
   return (
-    <div className="mt-[5vw] relative">
-      <SectionTitle>
-        95% КЛИЕНТОВ ВЫБИРАЮТ <p className="text-[3.3vw] inline">mrnet</p>
-        <br />
-        ПОСЛЕ ТЕСТ-ДРАЙВА{" "}
-      </SectionTitle>
-      <div className="absolute flex gap-x-(--gap-basis) overflow-x-hidden">
+    <section className="mt-[5vw] max-md:mt-[11.47vw] absolute w-[100vw] left-0">
+      <div className="pl-[2.50vw]">
+        <SectionTitle>
+          95% КЛИЕНТОВ ВЫБИРАЮТ{" "}
+          <p className="text-[3.3vw] max-md:!text-[8vw] inline">mrnet</p>
+          <br />
+          ПОСЛЕ ТЕСТ-ДРАЙВА{" "}
+        </SectionTitle>
+      </div>
+      <Swiper
+        slidesPerView={2.3}
+        spaceBetween={30}
+        navigation={true}
+        pagination={{
+          clickable: true,
+        }}
+        modules={[Pagination, Navigation]}
+        breakpoints={{
+          320: {
+            slidesPerView: 1,
+          },
+          767: {
+            slidesPerView: 2.3,
+          },
+        }}
+        className=" pr-[5.5vw]! mb-[8.33vw] max-md:mb-[23vw] mySwiper h-[25vw] max-md:h-fit static! max-md:!pt-[3vw]"
+      >
         {testimonials.map((testimonial, i) => (
-          <div
+          <SwiperSlide
             key={testimonial.id}
-            className="accent-card w-[39.1vw] flex flex-col"
+            className={`accent-card flex flex-col h-full max-md:!py-[5.33vw] max-md:!px-[4vw] ${
+              i === 0 ? "ml-[2.5vw]" : ""
+            }`}
           >
-            <header className="flex gap-x-[2.2vw] items-center mb-[2.2vw]">
-              <div className="text-(--accent-color) text-12 space-y-3">
-                <p>{testimonial.firm}</p>
+            <header className="flex gap-x-[2.2vw] max-md:!justify-between items-center mb-[2.2vw] max-md:mb-[10vw]">
+              <div className="text-(--accent-color) text-12 max-md:!text-[3.20vw] max-md:!leading-[4.27vw] space-y-3 max-md:space-y-1">
+                <p className="font-[500] max-md:mt-[-4vw]">
+                  {testimonial.firm}
+                </p>
                 <p>{testimonial.author}</p>
               </div>
-              <div className="text-14">
+              <div className="text-14 max-md:!text-[3.20vw] max-md:!leading-[4.27vw] max-md:max-w-[45vw]">
                 <p>{testimonial.position}</p>
                 {testimonial.department && <p>{testimonial.department}</p>}
               </div>
             </header>
-            <p className="text-18">{testimonial.text}</p>
+            <p className="text-18 max-md:!text-[4.80vw] max-md:!leading-[5.87vw] ">
+              {testimonial.text}
+            </p>
             {i === 0 && (
-              <button className="mt-[1.2vw] self-end" type="button">
+              <button
+                className="float-right cursor-pointer p-[1vw] flex justify-center"
+                type="button"
+              >
                 <Image
                   src="/images/arrow-bottom.svg"
                   alt="arrow-bottom"
@@ -79,36 +98,9 @@ export function TestimonialsSection() {
                 />
               </button>
             )}
-          </div>
+          </SwiperSlide>
         ))}
-      </div>
-      <div className="flex justify-between mt-8">
-        <button
-          onClick={prev}
-          className="px-6 py-2 bg-gray-100 hover:bg-gray-200 rounded-full"
-        >
-          ← Назад
-        </button>
-
-        <div className="flex gap-2">
-          {testimonials.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setCurrentIndex(idx)}
-              className={`w-3 h-3 rounded-full ${
-                idx === currentIndex ? "bg-blue-600" : "bg-gray-300"
-              }`}
-            />
-          ))}
-        </div>
-
-        <button
-          onClick={next}
-          className="px-6 py-2 bg-gray-100 hover:bg-gray-200 rounded-full"
-        >
-          Вперёд →
-        </button>
-      </div>
-    </div>
+      </Swiper>
+    </section>
   );
 }

@@ -5,5 +5,5 @@ interface Props {
 }
 
 export function SectionTitle({ children }: Props) {
-  return <h2 className="text-32 mb-[2.22vw]">{children}</h2>;
+  return <h2 className="text-32 max-md:!text-[6.40vw] max-md:!leading-[8.53vw] mb-[2.22vw]">{children}</h2>;
 }

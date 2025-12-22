@@ -3,8 +3,8 @@ import Image from "next/image";
 
 export function SloganSection() {
   return (
-    <div className="flex gap-x-(--gap-basis) mt-[5vw]">
-      <div className="w-full">
+    <section className="flex gap-x-(--gap-basis) mt-[5vw] max-md:mt-[11.47vw] max-md:flex-col">
+      <div className="w-full max-md:!space-y-[5vw]">
         <SectionTitle>НЕ БАЛАНСИРУЕМ</SectionTitle>
         <Image
           src="/images/slogan/1.png"
@@ -15,7 +15,7 @@ export function SloganSection() {
           className="w-full"
         />
       </div>
-      <div className="w-full">
+      <div className="w-full max-md:!space-y-[5vw] max-md:mt-[11.47vw]">
         <SectionTitle>А СУММИРУЕМ</SectionTitle>
         <Image
           src="/images/slogan/2.png"
@@ -26,6 +26,6 @@ export function SloganSection() {
           className="w-full"
         />
       </div>
-    </div>
+    </section>
   );
 }

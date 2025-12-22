@@ -14,8 +14,10 @@ export function ClientsSection() {
   }
 
   return (
-    <div className="overflow-hidden mt-[5.2vw]">
-      <SectionTitle>500+ КЛИЕНТОВ УЖЕ С НАМИ</SectionTitle>
+    <section className="overflow-hidden mt-[5.2vw]">
+      <SectionTitle>
+        500+ КЛИЕНТОВ УЖЕ С НАМИ
+      </SectionTitle>
       <div className="flex animate-marquee">
         {moreImages.map((src, i) => (
           <div key={`first-${i}`} className="flex-shrink-0">
@@ -24,12 +26,11 @@ export function ClientsSection() {
               width={220}
               height={80}
               alt={`Slide ${i}`}
-              unoptimized={true}
-              className="w-[15.28vw]"
+              className="w-[15.28vw] max-md:w-[37.33vw]"
             />
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
